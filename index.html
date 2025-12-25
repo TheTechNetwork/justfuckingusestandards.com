@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Stop inventing formats, protocols, and APIs because yours is 'different'. Just fucking use standards." />
+  <meta name="theme-color" content="#0b0b0b" />
+  <title>Just Fucking Use Standards</title>
+
+  <meta property="og:title" content="Just Fucking Use Standards" />
+  <meta property="og:description" content="If a standard exists, and you ignored it, you didn’t innovate. You volunteered for permanent maintenance." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+                   "Apple Color Emoji","Segoe UI Emoji";
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 72px 20px 110px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6.2vw, 4.5rem);
+      margin: 0 0 14px;
+      letter-spacing: -1px;
+    }
+
+    .lede {
+      font-size: 1.25rem;
+      opacity: 0.9;
+      max-width: 85ch;
+      margin: 0 0 26px;
+    }
+
+    h2 {
+      margin: 52px 0 14px;
+      font-size: 1.65rem;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    p { margin: 12px 0; }
+    ul { margin: 12px 0 0 22px; }
+    li { margin: 8px 0; }
+
+    .oath {
+      border: 3px solid rgba(127,127,127,0.45);
+      border-radius: 26px;
+      padding: 24px;
+      margin: 28px 0 28px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      background:
+        radial-gradient(900px 280px at 12% 0%, rgba(127,127,127,.18), transparent 60%),
+        rgba(127,127,127,.05);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 920px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      border: 1px solid rgba(127,127,127,0.35);
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(127,127,127,0.04);
+    }
+
+    .card strong { display: block; font-size: 1.1rem; }
+    .card p { margin-top: 10px; opacity: 0.92; }
+
+    details{
+      border: 1px solid rgba(127,127,127,0.35);
+      border-radius: 20px;
+      padding: 14px 16px;
+      background: rgba(127,127,127,0.04);
+      margin: 10px 0;
+    }
+
+    summary{
+      cursor: pointer;
+      font-weight: 900;
+      list-style: none;
+      letter-spacing: .2px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+
+    .verdict {
+      border: 2px dashed rgba(127,127,127,0.5);
+      border-radius: 26px;
+      padding: 26px;
+      margin: 40px 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+      background: rgba(127,127,127,0.06);
+    }
+
+    .law {
+      border-left: 6px solid rgba(127,127,127,0.55);
+      padding-left: 16px;
+      margin: 18px 0;
+      font-weight: 750;
+    }
+
+    pre, code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+    }
+    pre{
+      border: 1px solid rgba(127,127,127,0.35);
+      border-radius: 20px;
+      padding: 14px;
+      overflow-x: auto;
+      background: rgba(127,127,127,0.06);
+      margin: 12px 0;
+    }
+
+    table{
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+    th, td{
+      border: 1px solid rgba(127,127,127,0.35);
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: rgba(127,127,127,0.08); }
+
+    hr{
+      border:0;
+      height:1px;
+      background: rgba(127,127,127,0.3);
+      margin: 64px 0;
+    }
+
+    footer{
+      margin-top: 90px;
+      font-size: 0.95rem;
+      opacity: 0.88;
+    }
+    footer ul { margin-left: 18px; }
+    .fineprint{ margin-top: 12px; opacity: 0.82; }
+
+    a{ text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    .stamp {
+      display: inline-block;
+      border: 2px solid rgba(127,127,127,0.55);
+      border-radius: 14px;
+      padding: 6px 10px;
+      font-weight: 950;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      opacity: 0.92;
+      margin-right: 10px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+<h1>Just Fucking Use Standards.</h1>
+
+<p class="lede">
+  If a standard exists and you ignored it, you didn’t innovate.<br>
+  You volunteered to maintain infrastructure forever.<br>
+  Congratulations on your new hobby: <strong>compatibility</strong>.
+</p>
+
+<div class="oath">
+  <span class="stamp">Oath</span>
+  I will not invent a format, protocol, auth scheme, or API style
+  unless I can explain — in writing — why the existing standard is insufficient,
+  for my actual constraints, today.
+  <br><br>
+  Not “because ours is different.”<br>
+  Not “because it’s cleaner.”<br>
+  Not “because it’s fun.”
+</div>
+
+<h2>The Standard Problem (and the Standard Outcome)</h2>
+
+<div class="grid">
+  <div class="card">
+    <strong>You invent a thing</strong>
+    <p>Because “the existing standard is messy,” and you are allergic to history.</p>
+  </div>
+  <div class="card">
+    <strong>It works for 3 months</strong>
+    <p>Because nobody has tried to integrate it yet. Reality hasn’t arrived.</p>
+  </div>
+  <div class="card">
+    <strong>Integrations happen</strong>
+    <p>Now you write adapters, SDKs, docs, migrations, and apology posts.</p>
+  </div>
+  <div class="card">
+    <strong>You become a standards body</strong>
+    <p>But without the committees, rigor, or time. Just vibes and deadlines.</p>
+  </div>
+</div>
+
+<div class="verdict">
+  <span class="stamp">Verdict</span>
+  Standards are not trendy. They’re not elegant. They’re not your personal expression.
+  <br><br>
+  They are the price of interoperability — and they’re cheaper than your custom bullshit.
+</div>
+
+<hr>
+
+<h2>“But Standards Are Ugly” (Yes. That’s the point.)</h2>
+
+<p>
+  Standards are ugly because they survived:
+  differing requirements, old decisions, weird edge cases, and the fact that humans keep doing human things.
+</p>
+
+<div class="law">
+  Your custom solution looks clean because it has not yet met: legacy systems, real users, partner APIs, compliance, or time.
+</div>
+
+<h2>Stop Inventing These</h2>
+<p>Here’s the list of things engineers keep reinventing because they crave suffering:</p>
+
+<table>
+  <tr>
+    <th>Thing people invent</th>
+    <th>Use instead</th>
+    <th>Why</th>
+  </tr>
+  <tr>
+    <td>Custom “API style”</td>
+    <td>HTTP + REST-ish conventions</td>
+    <td>Works with everything. Debuggable with curl. Your future self says thanks.</td>
+  </tr>
+  <tr>
+    <td>Custom auth headers / tokens</td>
+    <td>OAuth2/OIDC, signed JWTs (when appropriate)</td>
+    <td>There are libraries, docs, and prior art. Don’t invent crypto in a sprint.</td>
+  </tr>
+  <tr>
+    <td>Custom time formats</td>
+    <td>ISO-8601 timestamps, UTC</td>
+    <td>Time is already hard. Don’t add “creative.”</td>
+  </tr>
+  <tr>
+    <td>Custom IDs</td>
+    <td>UUID/ULID (pick one)</td>
+    <td>They exist. They work. Nobody wants to parse your “friendly ID” scheme.</td>
+  </tr>
+  <tr>
+    <td>Custom config formats</td>
+    <td>TOML/YAML/JSON (and document it)</td>
+    <td>Stop inventing DSLs because you discovered parsing.</td>
+  </tr>
+  <tr>
+    <td>Custom data export “spec”</td>
+    <td>CSV/JSON Lines + documented schema</td>
+    <td>Every tool can read it. Your partners won’t hate you (as much).</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2>Choose Your Excuse (tap to expand)</h2>
+
+<details>
+  <summary>“But our use-case is unique.”</summary>
+  <p>
+    Your use-case is “users and data.” You are not a new species.
+    If you truly are unique, write down what’s unique and why the standard fails — with examples.
+    If you can’t, you’re not unique. You’re just excited.
+  </p>
+</details>
+
+<details>
+  <summary>“But the standard is too heavy.”</summary>
+  <p>
+    You know what’s heavier? Maintaining your own standard.
+    Plus: migration docs, client libraries, versioning, backwards compatibility, and endless support questions.
+  </p>
+</details>
+
+<details>
+  <summary>“But it’s faster if we do our own.”</summary>
+  <p>
+    Yes — for week one. Then you pay interest forever.
+    You didn’t choose speed. You chose debt with a smug interest rate.
+  </p>
+</details>
+
+<details>
+  <summary>“But we want a better developer experience.”</summary>
+  <p>
+    Great. Build tooling around the standard.
+    Don’t replace the standard with your feelings.
+  </p>
+</details>
+
+<details>
+  <summary>“But it’s cleaner.”</summary>
+  <p>
+    It’s clean because it doesn’t do anything yet.
+    Standards are messy because they do the job in the real world.
+  </p>
+</details>
+
+<hr>
+
+<h2>A Tiny Test: Are You About To Create Permanent Work?</h2>
+<p class="law">
+  If your proposal requires writing “a spec,” you are one step away from becoming a full-time maintainer.
+  <br><br>
+  If your proposal requires version negotiation, you are already screwed.
+</p>
+
+<h3>Compatibility Tax (the invoice you’re about to receive)</h3>
+<pre><code>Invoice: Custom Standard™ (Recurring)
+
+- Adapters for every client language you don't use
+- Backwards compatibility for versions you regret
+- Documentation drift
+- Migrations forever
+- Security review for your “simple auth”
+- The partner integration that breaks your assumptions
+- The one customer with legacy systems from 2004
+- On-call for your “spec”</code></pre>
+
+<div class="verdict">
+  <span class="stamp">Final</span>
+  If a standard exists and it’s “good enough,” it’s not just good enough —
+  it’s the cheapest possible path to not hating your life.
+  <br><br>
+  Just fucking use standards.
+</div>
+
+<footer>
+  Built to end arguments and prevent “we invented a thing” incidents.
+
+  <div class="fineprint">
+    If this helped, you may also enjoy our other calm and reasonable advice:
+    <ul>
+      <li>
+        <a href="https://justfuckingusecron.com" target="_blank" rel="noopener">
+          justfuckingusecron.com
+        </a>
+        — for when you’re about to schedule a shell script with a distributed system
+      </li>
+      <li>
+        <a href="https://justfuckinguseplaintext.com" target="_blank" rel="noopener">
+          justfuckinguseplaintext.com
+        </a>
+        — for when your data is being held hostage by proprietary vibes
+      </li>
+      <li>
+        <a href="https://justfuckingusesharepoint.com" target="_blank" rel="noopener">
+          justfuckingusesharepoint.com
+        </a>
+        — for when you’re about to build an internal portal instead of choosing a folder
+      </li>
+    </ul>
+  </div>
+
+  <div class="fineprint">
+    Source:
+    <a href="https://github.com/TheTechNetwork/justfuckingusestandards.com" target="_blank" rel="noopener">
+      github.com/TheTechNetwork/justfuckingusestandards.com
+    </a>
+  </div>
+
+  <div class="fineprint">
+    Deployed on Cloudflare Pages. One HTML file. Zero build steps.
+  </div>
+
+  <div class="fineprint">
+    If this page made you mad, it’s because you were about to invent a format, protocol, or API
+    “because ours is different.”
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
